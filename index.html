@@ -342,6 +342,16 @@ button:active:not(:disabled){transform:translateY(1px) scale(.97)}
 @keyframes grow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.chip,.gain{animation:none}.chip.swept{animation:none;opacity:.25}.result{transition:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+/* laptop widths: the wheel cannot sit beside a horizontal layout, so the wheel and racetrack share the top row and the layout runs full width below */
+.table{container-type:inline-size}
+@container (min-width:700px) and (max-width:1039px){
+  .felt{grid-template-columns:minmax(210px,290px) minmax(0,1fr)}
+  .laycol{display:contents}
+  .felt .wheel{grid-column:1;grid-row:1;max-width:none;margin:0}
+  .race{grid-column:2;grid-row:1;margin:0}
+  .lay{grid-column:1/-1;grid-row:2}
+  .hint{grid-column:1/-1;grid-row:3}
+  .felt:has(.race[hidden]) .wheel{grid-column:1/-1;width:min(100%,300px);justify-self:center}}
 </style>
 </head>
 <body>
