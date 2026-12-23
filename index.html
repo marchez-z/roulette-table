@@ -304,7 +304,44 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
   .rack{gap:12px}.rack>#spin{flex:1 1 100%;min-height:54px;font-size:19px}.auto{flex:1 1 100%}.auto input{flex:1}
   .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.acts button{padding:0 4px;font-size:14px;white-space:nowrap}
   .cmpt{min-width:620px}.cmpt td:first-child span{display:none}.cmpt th:first-child,.cmpt td:first-child{position:sticky;left:0;z-index:1;background:#101411;box-shadow:6px 0 8px -6px rgba(0,0,0,.8)}.cmpt tr.sel td:first-child{background:#1a1c16}.sndb{margin-left:0}}
+html{scroll-behavior:smooth}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:0;list-style:none;font-size:14px;color:var(--mute2)}
+.steps li{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(242,210,138,.18);transition:border-color .3s,background .3s,color .3s}
+.steps li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1b1d1c;color:var(--mute);font:800 12px/1 Manrope,sans-serif;font-style:normal;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.steps li.on{border-color:var(--brass2);color:var(--ink);background:rgba(214,170,78,.12)}
+.steps li.on i{background:var(--brass2);color:#2a1906;transform:scale(1.1)}
+.steps li.done i{background:#1f6b45;color:#dff5e7}
+.steps li.sep{width:18px;height:1px;padding:0;border:0;border-radius:0;background:rgba(242,210,138,.35)}
+.jump{display:flex;gap:4px 20px;overflow-x:auto;margin:0 0 16px;font-size:14px;font-weight:700;scrollbar-width:none}
+.jump a{flex:none;color:var(--mute2);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.jump a:hover,.jump a:focus-visible{color:var(--brass2);border-color:var(--brass2);outline:0}
+.tip{position:fixed;z-index:40;left:0;top:0;max-width:250px;padding:8px 11px;border-radius:10px;background:rgba(8,9,8,.96);border:1px solid rgba(242,210,138,.5);box-shadow:0 10px 24px rgba(0,0,0,.55);font-size:13px;line-height:1.4;color:var(--mute2);pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 4px)) scale(.95);transform-origin:50% 100%;transition:opacity .14s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.tip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
+.tip.below{transform:translate(-50%,4px) scale(.95);transform-origin:50% 0}.tip.below.on{transform:translate(-50%,10px)}
+.tip b{display:block;color:var(--ink);font-size:14px}.tip .y{color:var(--brass2);font-weight:700}
+.toast{position:absolute;left:50%;top:clamp(8px,1.6vw,16px);z-index:8;display:flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border-radius:999px;background:rgba(8,9,8,.93);border:1.5px solid var(--brass2);box-shadow:0 14px 30px rgba(0,0,0,.6);pointer-events:none;opacity:0;transform:translate(-50%,-18px) scale(.85);transition:opacity .25s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast .ball{width:44px;height:44px;font-size:22px;box-shadow:0 0 0 2px #0a0b0a,0 0 0 3.5px var(--brass)}
+.toast b{display:block;font:800 22px/1.05 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.toast span{display:block;font-size:13px;color:var(--mute)}
+.coin{position:fixed;z-index:45;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c8,#d6aa4e 60%,#8a6420);box-shadow:0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+.chip.flychip{position:fixed;left:0;top:0;z-index:45;animation:none}
+.c.win{filter:none;z-index:1;box-shadow:inset 0 0 0 3px var(--brass2),0 0 24px rgba(242,210,138,.6)}
+.c.win::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--brass2);animation:ring 1.1s ease-out 2;pointer-events:none}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.4);opacity:0}}
+.ball.new{animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-90deg);opacity:0}}
+.st b{transform-origin:0 70%}
+button{transition:transform .12s,background .15s,border-color .15s}
+button:active:not(:disabled){transform:translateY(1px) scale(.97)}
+#spin{position:relative;overflow:hidden}
+#spin:not(:disabled)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.4s ease-in-out 1s infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.lay{transition:opacity .3s}.felt:has(.wheel.spinning) .lay{opacity:.78}
+.bars .b,.cmpt .bar i{transform-origin:0 50%;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.chip,.gain{animation:none}.chip.swept{animation:none;opacity:.25}.result{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -319,8 +356,10 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
       <div class="st"><b id="last" class="empty">—</b><span>Last spin</span></div>
     </div>
   </div>
-  <div class="room">
-    <div class="table"><div class="felt">
+  <ol class="steps" id="steps" aria-label="How to play"><li data-s="1"><i>1</i>Pick a chip</li><li class="sep" role="presentation"></li><li data-s="2"><i>2</i>Tap the table to bet</li><li class="sep" role="presentation"></li><li data-s="3"><i>3</i>Spin</li></ol>
+  <nav class="jump" aria-label="Sections"><a href="#play">Table</a><a href="#sysrow">Betting system</a><a href="#bank">Bankroll and limits</a><a href="#odds">Payouts and odds</a><a href="#session">This session</a><a href="#lab">Strategy lab</a></nav>
+  <div class="room" id="play">
+    <div class="table"><div class="toast" id="toast" aria-hidden="true"></div><div class="felt">
       <div class="wheel"><canvas id="wh" role="img" aria-label="Roulette wheel"></canvas><div class="result" id="res"></div></div>
       <div class="laycol"><div class="lay"><div class="tbl" id="tbl" role="group" aria-label="Betting layout"></div></div>
         <p class="hint">Lines between numbers are splits, crossings are corners, the outer edge holds streets and six lines. <span class="fine">Right-click a bet to take a chip back; arrow keys move between numbers and lines.</span><span class="coarse">Long-press a bet to take a chip back.</span></p>
@@ -361,7 +400,7 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
         <p class="sysinfo" id="sysinfo" aria-live="polite"></p>
       </div>
     </section>
-    <section class="card" aria-labelledby="sessh">
+    <section class="card" id="bank" aria-labelledby="sessh">
       <h2 id="sessh">Bankroll and limits</h2>
       <p class="cardsub">Limits apply as soon as you change them. A new session resets balance and history.</p>
           <div class="sess">
@@ -379,12 +418,12 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
       <label class="opt rule" id="lprow"><input type="checkbox" id="lp"><span><b>La Partage rule</b><small>When zero comes up, even-money bets (red, black, odd, even, 1–18, 19–36) lose only half. Their house edge drops from 2.70% to 1.35%.</small></span></label>
     </section>
   </div>
-  <details class="card guide">
+  <details class="card guide" id="odds">
     <summary><h2>Bets, payouts and odds</h2><span>Every bet on this wheel, what it pays and how often it wins</span></summary>
     <div class="scroll"><table class="gt" id="guide"></table></div>
     <p class="note" id="guidenote"></p>
   </details>
-  <div class="sessview">
+  <div class="sessview" id="session">
     <div class="svhd"><h2>This session</h2><p id="svnote"></p></div>
     <div class="svgrid"><dl class="svk" id="svk"></dl><div class="svfig"><svg id="svchart" role="img" aria-label="Your result this session against what the house edge predicts"></svg></div></div>
     <div class="slog"><div class="sloghd"><h3>Spin log</h3><button type="button" class="mini" id="csv">Copy as CSV</button></div>
@@ -392,7 +431,7 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
   </div>
 </div>
 </section>
-<section class="band lab">
+<section class="band lab" id="lab">
 <div class="wrap">
   <h2>Strategy lab</h2>
   <p class="lead">Treats the chips on the table as one unit and plays them with the betting system chosen above, over as many sessions as you want. Your balance is not touched. A stop loss ends a session before a spin could take the loss past it; a take profit ends it once you are up that much.</p>
@@ -437,6 +476,7 @@ svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke
   </div>
 </div>
 </section>
+<div class="tip" id="tip" role="tooltip"></div>
 <div class="dock" id="dock" aria-hidden="true"><div class="dk"><span>Balance</span><b id="dbal"></b></div><div class="dk"><span>On table</span><b id="dstk"></b></div><div class="dres" id="dres"></div><button class="go" id="dspin" tabindex="-1">Spin</button></div>
 <script>
 {
@@ -565,11 +605,35 @@ const say=(t,sub='')=>{$('msg').textContent=t+' ';if(sub){const s=document.creat
 const lockMsg=()=>tpHit()?say('Take profit reached.','Start a new session or raise the take profit to keep playing.'):slHit()?say('Stop loss reached.','Start a new session or raise the stop loss to keep playing.'):say('Out of chips.','Start a new session below.');
 function manual(){ // a hand-made change ends the system's current run; what is on the table becomes the new unit
   if(S.auto){S.auto=false;S.ss=null;S.curM=1;S.limited=false}}
+// ---- motion helpers (all skipped under reduced motion) ----
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let PA={}; // amounts already drawn, so only new or changed stacks drop in
+function fly(k){ // the chip arcs from the rack to the spot it was placed on
+  const src=document.querySelector('.pick.sel'),dst=tbl.querySelector(`[data-k="${k}"] .chip`);if(!src||!dst||RM())return;
+  const a=src.getBoundingClientRect();if(a.bottom<0||a.top>innerHeight)return;
+  dst.style.animation='none';const b=dst.getBoundingClientRect(),f=dst.cloneNode(true);f.classList.add('flychip');f.style.margin=`${-b.height/2}px 0 0 ${-b.width/2}px`;
+  document.body.appendChild(f);dst.style.opacity=0;
+  const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height/2,mx=(x0+x1)/2,my=Math.min(y0,y1)-70;
+  f.animate([{transform:`translate(${x0}px,${y0}px) scale(1.35)`},{transform:`translate(${mx}px,${my}px) scale(1.2)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(1)`}],{duration:380,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=()=>{
+    f.remove();dst.style.opacity='';dst.animate([{transform:'translate(-50%,-50%) scale(1.25)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:200,easing:'ease-out'})}}
+function tween(el,to,f){ // counts a figure up or down to its new value
+  const from=el._v??to;el._v=to;cancelAnimationFrame(el._r);if(from===to||RM()){el.innerHTML=f(to);return}
+  const t0=performance.now(),st=now=>{const t=Math.min(1,(now-t0)/550),e=1-(1-t)**3;el.innerHTML=f(t<1?Math.round(from+(to-from)*e):to);if(t<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st);
+  el.animate([{transform:'scale(1)'},{transform:'scale(1.08)',offset:.35},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})}
+const toastEl=$('toast');let toastT=0;
+function showToast(n,v){clearTimeout(toastT);
+  toastEl.innerHTML=`<div class="ball ${kind(n)}">${lbl(n)}</div><div><b class="${cls(v)}">${v?sgH(sgnM(v)):'±0'}</b><span>${ZERO(n)?'Green':RED.has(n)?'Red':'Black'} · ${v>0?'you win':v<0?'you lose':'break even'}</span></div>`;
+  toastEl.classList.remove('on');void toastEl.offsetWidth;toastEl.classList.add('on');toastT=setTimeout(()=>toastEl.classList.remove('on'),autoLeft>0?900:2600)}
+function coins(cell,x){ // gold coins burst from the winning number; more for a bigger win
+  if(!cell||RM()||(autoLeft>0&&x<5))return;const r=cell.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,big=x>=5,N=big?28:12;
+  for(let i=0;i<N;i++){const c=document.createElement('div');c.className='coin';document.body.appendChild(c);
+    const a=Math.random()*PI2,d=40+Math.random()*(big?150:70),dx=Math.cos(a)*d,dy=Math.sin(a)*d-40;
+    c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:1},{transform:`translate(${x0+dx}px,${y0+dy}px) scale(1)`,opacity:1,offset:.45},{transform:`translate(${x0+dx*1.2}px,${y0+dy+90}px) scale(.8)`,opacity:0}],{duration:900+Math.random()*450,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>c.remove()}}
 function place(k,amt){
   if(spinning)return;if(locked())return lockMsg();
   if(amt>room()-staked())return say(S.sl&&room()<S.bal?`That chip would risk more than your stop loss allows.`:`Not enough balance for a ${amt} chip.`,S.sl?`You can put ${fmt(Math.max(0,room()-staked()))} more on the table.`:'');
   manual();S.bets[k]=(S.bets[k]||0)+amt;S.log.push([k,amt]);sfx.chip();
-  say(`${spots[k].label}: ${S.bets[k]} on it.`,`Pays ${payout(k)} to 1, wins ${spots[k].nums.length} times in ${NP}.`);render();
+  say(`${spots[k].label}: ${S.bets[k]} on it.`,`Pays ${payout(k)} to 1, wins ${spots[k].nums.length} times in ${NP}.`);render();fly(k);
 }
 function take(k){
   if(spinning||!S.bets[k])return;manual();const t=Math.min(chip,S.bets[k]);S.bets[k]-=t;if(!S.bets[k])delete S.bets[k];
@@ -582,7 +646,7 @@ tbl.addEventListener('pointerdown',ev=>{lpDone=false;lpEnd();if(ev.button)return
   lpX=ev.clientX;lpY=ev.clientY;lpT=setTimeout(()=>{lpDone=true;take(el.dataset.k)},500)});
 tbl.addEventListener('pointermove',ev=>{if(Math.hypot(ev.clientX-lpX,ev.clientY-lpY)>10)lpEnd()});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>tbl.addEventListener(t,lpEnd));
-tbl.addEventListener('click',ev=>{if(lpDone){lpDone=false;return}const el=ev.target.closest('[data-k]');if(el)place(el.dataset.k,chip)});
+tbl.addEventListener('click',ev=>{if(lpDone){lpDone=false;return}const el=ev.target.closest('[data-k]');if(el){place(el.dataset.k,chip);tip(el)}});
 tbl.addEventListener('contextmenu',ev=>{const el=ev.target.closest('[data-k]');if(!el)return;ev.preventDefault();lpEnd();if(!lpDone){lpDone=ev.pointerType==='touch';take(el.dataset.k)}});
 tbl.addEventListener('keydown',ev=>{const el=ev.target.closest('[data-k]');if(!el)return;const k=el.dataset.k;
   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();place(k,chip)}
@@ -590,8 +654,14 @@ tbl.addEventListener('keydown',ev=>{const el=ev.target.closest('[data-k]');if(!e
   else if(KEYS[ev.key]&&posOf(k)){ev.preventDefault();const t=stepK(k,ev.key);if(t){rove(t);tbl.querySelector(`[data-k="${t}"]`).focus()}}});
 const coverN=nums=>{document.querySelectorAll('.cov').forEach(c=>c.classList.remove('cov'));if(nums)for(const n of nums){tbl.querySelector(`[data-n="${n}"]`)?.classList.add('cov');$('track').querySelector(`[data-tn="${n}"]`)?.classList.add('cov')}};
 const cover=k=>coverN(k&&spots[k].nums);
-tbl.addEventListener('mouseover',ev=>{const el=ev.target.closest('[data-k]');cover(el&&el.dataset.k)});
-tbl.addEventListener('mouseleave',()=>cover(null));
+const tipEl=$('tip');
+function tip(el){if(!el||spinning||matchMedia('(pointer:coarse)').matches){tipEl.classList.remove('on');return}
+  const k=el.dataset.k,s=spots[k],n=s.nums.length,a=S.bets[k],r=el.getBoundingClientRect(),below=r.top<96;
+  tipEl.innerHTML=`<b>${s.label}</b>Pays ${payout(k)} to 1 · wins ${n} in ${NP} (${(n/NP*100).toFixed(1)}%)<br><span class="y">${a?`${fmt(a)} on it · `:''}Click adds ${chip}</span>`;
+  tipEl.style.left=Math.min(innerWidth-135,Math.max(135,r.left+r.width/2))+'px';tipEl.style.top=(below?r.bottom:r.top)+'px';tipEl.classList.toggle('below',below);tipEl.classList.add('on')}
+tbl.addEventListener('mouseover',ev=>{const el=ev.target.closest('[data-k]');cover(el&&el.dataset.k);tip(el)});
+tbl.addEventListener('mouseleave',()=>{cover(null);tip(null)});
+addEventListener('scroll',()=>tip(null),{passive:true});
 tbl.addEventListener('focusin',ev=>{const el=ev.target.closest('[data-k]');cover(el&&el.dataset.k);if(el&&posOf(el.dataset.k))rove(el.dataset.k)});
 $('undo').onclick=()=>{if(spinning)return;const l=S.log.pop();if(!l)return;manual();for(const [k,a] of l[0]==='*'?l[1]:[l]){S.bets[k]-=a;if(S.bets[k]<=0)delete S.bets[k]}render()};
 $('clear').onclick=()=>{if(spinning)return;manual();S.bets={};S.log=[];render()};
@@ -696,15 +766,16 @@ function render(){
   for(const [k,a] of Object.entries(S.bets)){const el=tbl.querySelector(`[data-k="${k}"]`);if(!el)continue;
     const c=document.createElement('div');c.className='chip';c.style.setProperty('--c',chipCol(a));c.textContent=a>=1000?(a/1000).toFixed(a%1000?1:0)+'k':a;
     const L=stack(a),n=L.length;c.style.boxShadow=L.slice(1).map((col,i)=>`0 ${(i+1)*3}px 0 color-mix(in srgb,${col},#000 30%),0 ${(i+1)*3+1}px 0 rgba(0,0,0,.35)`).concat([`0 ${n*3}px 0 color-mix(in srgb,${L[n-1]},#000 50%)`,`0 ${n*3+4}px 8px rgba(0,0,0,.5)`]).join(',');
-    if(n>1)c.style.marginTop=`-${(n-1)*1.5}px`;el.appendChild(c)}
+    if(n>1)c.style.marginTop=`-${(n-1)*1.5}px`;if(PA[k]===a)c.style.animation='none';el.appendChild(c)}
+  PA={...S.bets};
   tbl.querySelectorAll('.pm').forEach(e=>e.remove());tbl.querySelectorAll('.pw').forEach(e=>e.classList.remove('pw'));
   const pmOn=!!S.pmap&&staked()>0;tbl.classList.toggle('pmon',pmOn);
   if(pmOn)tbl.querySelectorAll('.c.n').forEach(el=>{const v=net(S.bets,+el.dataset.n),b=document.createElement('span');
     b.className='pm '+(v>0?'up':'lo');const av=Math.abs(v);b.textContent=(v>0?'+':v<0?'−':'')+(av>=1e4?Math.round(av/1000)+'k':money(av));if(v>0)el.classList.add('pw');el.appendChild(b);
     el.setAttribute('aria-label',el.getAttribute('aria-label')+`, would ${v>=0?'net':'lose'} ${fmt(Math.abs(v))}`)});
   if(dolly!==null){const d=document.createElement('div');d.className='dolly';tbl.querySelector(`[data-n="${dolly}"]`)?.appendChild(d)}
-  $('bal').textContent=money(S.bal-staked());$('stake').textContent=fmt(staked());
-  const sn=S.bal-S.start;$('sessnet').innerHTML=sgH(sgnM(sn));$('sessnet').className=cls(sn);
+  tween($('bal'),S.bal-staked(),money);tween($('stake'),staked(),fmt);
+  const sn=S.bal-S.start;tween($('sessnet'),sn,v=>sgH(sgnM(v)));$('sessnet').className=cls(sn);
   const si=$('slinfo');si.className='slinfo'+(locked()?' hit':'');
   const lim=[S.sl?`stops at ${fmt(floor())}`:'',S.tp?`ends once you reach ${fmt(S.start+S.tp)}`:''].filter(Boolean).join(' and ');
   si.textContent=tpHit()?`Take profit reached at ${fmt(S.bal)}. Start a new session or raise the take profit.`
@@ -720,8 +791,10 @@ function render(){
   $('betlist').innerHTML=b.length?b.map(([k,a])=>`<li><span>${spots[k].label}</span><span>${fmt(a)} at ${payout(k)}:1</span></li>`).join('')
     +`<li><span>One unit</span><span>${fmt(sum(unit()))}</span></li><li><span>System</span><span>${NAMES[t]}${t!=='none'&&t!=='flat'&&S.cfg.max?', max '+fmt(S.cfg.max):''}</span></li>`
     :'<li>No chips on the table yet. Place some above.</li>';
-  const sp=$('spin');sp.textContent=autoLeft>0?`Stop · ${autoLeft} left`:'Spin';
-  $('dbal').textContent=$('bal').textContent;$('rules').textContent=US()?'American double-zero wheel · house edge 5.26%':'European single-zero wheel · house edge 2.70%'+(S.partage?' · La Partage: 1.35% on even-money bets':'');$('dstk').textContent=fmt(staked());
+  {const on=staked()>0,L=$('steps').querySelectorAll('[data-s]');L[0].className='done';L[0].firstChild.textContent='✓';
+    L[1].className=on?'done':'on';L[1].firstChild.textContent=on?'✓':'2';L[2].className=on?'on':''}
+  const sp=$('spin');sp.textContent=autoLeft>0?`Stop · ${autoLeft} left`:spinning?'Spinning…':'Spin';
+  $('dbal').textContent=money(S.bal-staked());$('rules').textContent=US()?'American double-zero wheel · house edge 5.26%':'European single-zero wheel · house edge 2.70%'+(S.partage?' · La Partage: 1.35% on even-money bets':'');$('dstk').textContent=fmt(staked());
   $('run').disabled=$('cmpb').disabled=$('riskb').disabled=!b.length;sp.disabled=autoLeft>0?false:spinning||!b.length||locked();
   const ds=$('dspin');ds.textContent=spinning&&!autoLeft?'Skip':sp.textContent;ds.disabled=spinning?false:sp.disabled;
   $('apb').textContent=autoLeft>0?`Stop (${autoLeft} left)`:'Auto-play';
@@ -747,7 +820,7 @@ let boardLen=-1;
 function board(){
   const H=S.hist,n=H[H.length-1],fresh=boardLen>=0&&H.length!==boardLen;boardLen=H.length;
   if(n===undefined)$('now').innerHTML='<div class="ball e">–</div><div class="tags"><b>No spins yet</b></div>';
-  else{const [p0,...rest]=props(n);$('now').innerHTML=`<div class="ball ${kind(n)}">${lbl(n)}</div><div class="tags"><b>${p0}</b>${rest.map(t=>`<span>${t}</span>`).join('')}</div>`}
+  else{const [p0,...rest]=props(n);$('now').innerHTML=`<div class="ball ${kind(n)}${fresh?' new':''}">${lbl(n)}</div><div class="tags"><b>${p0}</b>${rest.map(t=>`<span>${t}</span>`).join('')}</div>`}
   $('rows').innerHTML=H.slice(-41,-1).reverse().map((x,i)=>`<li class="${kind(x)}${fresh&&i===0?' new':''}"><span class="tile">${lbl(x)}</span></li>`).join('');
   const L=H.slice(-100),t=L.length,c=f=>L.filter(f).length,nz=x=>!ZERO(x);
   const pair=(a,la,b,lb,ca,cb)=>{const z=t-a-b;return`<div class="tb"><div class="tl"><span>${la} <b>${a}</b></span><span><b>${b}</b> ${lb}</span></div><div class="bar"><i class="${ca}" style="flex:${a}"></i>${z?`<i class="z" style="flex:${z}"></i>`:''}<i class="${cb}" style="flex:${b}"></i></div></div>`};
@@ -835,6 +908,9 @@ function draw(){
 }
 const roW=new ResizeObserver(draw);roW.observe(cv);
 if(document.fonts)document.fonts.ready.then(draw);
+// the wheel drifts slowly between spins, carrying the ball in its pocket
+let wVis=true,idleT=0;const ioW=new IntersectionObserver(([e])=>{wVis=e.isIntersecting});ioW.observe(cv);
+const idle=now=>{requestAnimationFrame(idle);if(spinning||!wVis||document.hidden||RM()||now-idleT<40)return;idleT=now;wA+=.004;if(ballOn)bA+=.004;draw()};requestAnimationFrame(idle);
 
 const net=(bets,n)=>{let v=0;for(const [k,a] of Object.entries(bets))v+=spots[k].nums.includes(n)?a*payout(k):ZERO(n)&&S.partage&&EVEN.has(k)?-a/2:-a;return v};
 function stopAuto(){autoLeft=0;clearTimeout(autoT)}
@@ -845,6 +921,7 @@ $('apb').onclick=()=>{
 };
 function spin(){
   if(spinning||!staked()||locked())return;
+  toastEl.classList.remove('on');tip(null);
   if(!S.auto){S.base={...S.bets};S.ss=sysInit(S.cfg);S.curM=1;S.limited=false}
   spinning=true;skipSpin=false;hiPk=null;dolly=null;undoS=null;render();$('res').classList.remove('on');$('wh').parentElement.classList.add('spinning');$('dres').innerHTML='<span class="note">Ball rolling…</span>';say('No more bets.',autoLeft>0?'':'Click the wheel or press Space to skip.');
   const win=WHEEL[Math.floor(Math.random()*NP)],idx=WHEEL.indexOf(win);
@@ -919,12 +996,13 @@ function finish(n){
     if(winners.includes(k)){c.classList.add('paid');const g=document.createElement('div');g.className='gain';g.textContent='+'+fmt(S.bets[k]*payout(k));c.parentElement.appendChild(g)}
     else c.classList.add('swept')});
   if(cell){const d=document.createElement('div');d.className='dolly';cell.appendChild(d)}
+  if(v>0)coins(cell,v/Math.max(1,staked()));showToast(n,v);
   if(v>0)sfx.win();
   const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?400:autoLeft>0?600:1300;
   setTimeout(()=>settle(n,v,name),ms);
 }
 function settle(n,v,name){
-  S.bets={};S.log=[];S.auto=false;S.limited=false;
+  S.bets={};S.log=[];PA={};S.auto=false;S.limited=false;
   if(locked()){stopAuto();spinning=false;render();lockMsg();return}
   if(S.cfg.type!=='none'||autoLeft>0){
     const u=sum(S.base),want=sysMult(S.cfg,S.ss),capT=S.cfg.max&&S.cfg.type!=='flat'&&S.cfg.type!=='none'?S.cfg.max/u:Infinity,cap=Math.min(capT,room()/u);
@@ -1089,6 +1167,7 @@ function drawRisk(){
     +`<text x="${f((m.l+W-m.r)/2)}" y="${H-4}" text-anchor="middle">Bankroll in units of ${fmt(RK.stake)}</text>`}
 new ResizeObserver(drawRisk).observe($('risk'));
 $('riskb').onclick=risk;
+document.querySelector('.jump').addEventListener('click',ev=>{if(ev.target.closest('a[href="#odds"]'))$('odds').open=true});
 
 // the session is kept in this browser so a reload carries on where you left off
 const STKEY='roulette-session-v1';let saveT=0;
