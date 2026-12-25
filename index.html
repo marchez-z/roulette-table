@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roulette table</title>
-<meta name="claude:search" content="A playable roulette game with a European single-zero or American double-zero wheel: a lit table with a spinning wheel, a felt layout that turns vertical on phones, a racetrack for neighbour and called bets, a results board and a payout and odds reference. Bet by tap, click or keyboard, save favourite bets, auto-play with Martingale, Paroli, D’Alembert, Fibonacci or Labouchère, set stop loss, take profit and La Partage, and follow a live chart of your result against the house edge with a spin log. A strategy lab simulates sessions, compares systems on the same spins and charts bankroll risk.">
+<meta name="description" content="Play roulette in the browser on a European or American wheel, and test betting systems against the house edge. No real money.">
+<link rel="canonical" href="https://marchez-z.github.io/roulette-table/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roulette table">
+<meta property="og:description" content="Play roulette in the browser on a European or American wheel, and test betting systems against the house edge. No real money.">
+<meta property="og:url" content="https://marchez-z.github.io/roulette-table/">
+<meta property="og:image" content="https://marchez-z.github.io/roulette-table/docs/table.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2312583c'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23c8243a' stroke='%23e8bd55' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23eef2ef'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1204,8 +1212,7 @@ function start(d){
   (document.querySelector(`input[name=sys][value="${S.cfg.type}"]`)||{}).checked=true;$('pk').value=S.cfg.k;$('ll').value=S.cfg.list;$('cn').value=S.cfg.n;$('cx').value=S.cfg.x;$('tmax').value=S.cfg.max??'';
   {const L=loadSaved();if(L)S.saved=L}
   $('nbv').textContent=S.nb??2;applyWheel(S.wheel);$('pmap').setAttribute('aria-pressed',!!S.pmap);showCfg();render();if(staked()){run();setTimeout(()=>{if(!spinning){compare();risk()}},250)}}
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+start();
 }
 </script>
 </body>
