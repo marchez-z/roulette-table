@@ -4,6 +4,8 @@ A roulette game that runs in the browser, plus a strategy lab that shows why bet
 
 **Play it:** https://marchez-z.github.io/roulette-table/
 
+![The roulette table, with chips on red and 17](docs/table.png)
+
 Everything is in one file, `index.html`. There is no build step and nothing to install. Open it in a browser, or serve the folder.
 
 ## The table
@@ -21,6 +23,8 @@ Everything is in one file, `index.html`. There is no build step and nothing to i
 ## Strategy lab
 
 Runs your current bet and system over many simulated sessions:
+
+![Results of 200 simulated sessions of 1,000 spins each](docs/strategy-lab.png)
 
 - **Results:** a distribution of results, the longest losing runs, and the edge you actually paid.
 - **Compare:** every system on the same sequence of spins.
